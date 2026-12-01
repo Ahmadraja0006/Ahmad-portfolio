@@ -43,3 +43,35 @@
 @media(max-width:800px){.system-card{right:2px;bottom:5px}.orbit-three{width:275px;height:365px}}
 @media(max-width:600px){.hero-live{max-width:100%;gap:9px;font-size:9px}.role-label{gap:5px}.hero-clock{padding-left:9px}.system-card{right:-2px;bottom:-5px;width:210px}.hero-art{overflow:visible}.orbit-three{width:240px;height:320px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.button.ghost:hover{transform:translateY(-3px);box-shadow:0 9px 28px #c6f36b0d;color:var(--lime)}
+.project{transition:padding .25s ease,background-color .25s ease}
+.project:hover{background-color:#c6f36b05}
+.card-code{animation:card-drift 6s ease-in-out infinite}
+.card-stack{animation:card-drift 6s ease-in-out -3s infinite}
+@keyframes card-drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.app::before{animation:ambient-breathe 12s ease-in-out infinite alternate}
+.nav nav>a{position:relative}
+.nav nav>a.active{color:var(--lime)}
+.nav-indicator{position:absolute;height:1px;left:0;right:0;bottom:-7px;background:var(--lime);transform-origin:left}
+.hero-copy{will-change:opacity,transform}
+.count-up{display:inline-grid;vertical-align:baseline;font-variant-numeric:tabular-nums}
+.count-up-reserve,.count-up-value{grid-area:1/1}
+.count-up-reserve{visibility:hidden}
+.count-up-value{white-space:nowrap}
+.stats strong .count-up{min-width:max-content}
+.project{position:relative;isolation:isolate}
+.project::before{content:"";position:absolute;inset:-1px;z-index:-1;border:1px solid transparent;opacity:0;transition:border-color .25s ease,opacity .25s ease;pointer-events:none}
+.project:hover::before{border-color:#c6f36b44;opacity:1}
+.skill-group{transition:background-color .25s ease,transform .25s ease}
+.skill-group:hover{background:#c6f36b06;transform:translateY(-3px)}
+.timeline-item{transition:border-color .25s ease,background-color .25s ease}
+.timeline-item:hover{border-color:#536346;background:linear-gradient(90deg,#c6f36b06,transparent 65%)}
+.contact-links a,.contact-mail,.project-top a,.tags span,.skill-items span{transition:color .2s ease,border-color .2s ease,background .2s ease,transform .2s ease}
+.contact-links a:hover{transform:translateY(-2px)}
+.contact-links a:hover svg{color:var(--lime)}
+.terminal form{border-bottom:1px solid transparent;transition:border-color .2s ease}
+.terminal form:focus-within{border-color:#c6f36b88}
+.terminal form button:focus-visible,.terminal input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.terminal-out{min-height:15px}
+@keyframes ambient-breathe{from{opacity:.72}to{opacity:1}}
+@media(max-width:600px){.nav-indicator{bottom:-5px}.skill-group:hover,.timeline-item:hover{transform:none}}
