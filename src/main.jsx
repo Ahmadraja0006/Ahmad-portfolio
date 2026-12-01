@@ -1,18 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Code2,
-  Database,
   Download,
   ExternalLink,
   GitBranch,
-  Globe2,
   Mail,
   Menu,
   Network,
-  Wrench,
   X,
 } from "lucide-react";
 import "./style.css";
@@ -49,30 +45,30 @@ const projects = [
 
 const skillGroups = [
   {
-    name: "Programming Languages",
-    icon: Code2,
-    skills: ["Java", "C", "C++", "Python"],
+    name: "Language",
+    skills: ["Java", "JavaScript (ES6+)", "C", "C++", "Python"],
   },
   {
-    name: "Web Development",
-    icon: Globe2,
-    skills: ["HTML", "CSS", "JavaScript", "Node.js", "React (Learning)"],
+    name: "Frontend",
+    skills: ["HTML5", "CSS3", "React"],
   },
   {
-    name: "Core Computer Science",
-    icon: Database,
+    name: "Backend",
+    skills: ["Node.js", "Express.js"],
+  },
+  {
+    name: "Tools & Technologies",
+    skills: ["Git", "GitHub", "VS Code", "MySQL"],
+  },
+  {
+    name: "Core CS",
     skills: [
       "Data Structures & Algorithms",
-      "Object-Oriented Programming",
+      "OOP",
       "DBMS",
       "Operating Systems",
       "Computer Networks",
     ],
-  },
-  {
-    name: "Tools & Technologies",
-    icon: Wrench,
-    skills: ["Git", "GitHub", "VS Code", "MySQL"],
   },
 ];
 
@@ -88,6 +84,102 @@ const reveal = {
   hidden: { opacity: 0, y: 16 },
   visible: { opacity: 1, y: 0 },
 };
+
+function SkillsTerminal({ reduceMotion }) {
+  const panelRef = useRef(null);
+  const inView = useInView(panelRef, { once: true, amount: 0.12 });
+  const [command, setCommand] = useState(reduceMotion ? "$ npm install skills" : "$ ");
+  const commandText = "npm install skills";
+  const commandStarted = useRef(false);
+
+  useEffect(() => {
+    if (!inView || commandStarted.current) return;
+    commandStarted.current = true;
+    if (reduceMotion) {
+      setCommand(`$ ${commandText}`);
+      return;
+    }
+
+    let position = 0;
+    const timer = window.setInterval(() => {
+      position += 1;
+      setCommand(`$ ${commandText.slice(0, position)}`);
+      if (position >= commandText.length) window.clearInterval(timer);
+    }, 52);
+    return () => window.clearInterval(timer);
+  }, [inView, reduceMotion]);
+
+  return (
+    <motion.div
+      className="skills-terminal"
+      ref={panelRef}
+      initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.99 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeOut" }}
+    >
+      <div className="terminal-bar">
+        <div className="terminal-dots" aria-hidden="true">
+          <span /><span /><span />
+        </div>
+        <span className="terminal-title">~/stack</span>
+        <span className="terminal-bar-spacer" aria-hidden="true" />
+      </div>
+      <div className="terminal-content">
+        <div className="terminal-command" aria-label="$ npm install skills">
+          <span aria-hidden="true">{command}</span>
+          {!reduceMotion && <span className="terminal-cursor" aria-hidden="true" />}
+        </div>
+        <div className="terminal-output" aria-label="Skills">
+          {skillGroups.map((group, groupIndex) => (
+            <section className="terminal-group" key={group.name}>
+              <h3><span aria-hidden="true">#</span> {group.name}</h3>
+              <ul>
+                {group.skills.map((skill, skillIndex) => {
+                  const itemIndex = skillGroups
+                    .slice(0, groupIndex)
+                    .reduce((total, previous) => total + previous.skills.length, 0) + skillIndex;
+                  return (
+                    <motion.li
+                      className="terminal-skill"
+                      key={skill}
+                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: reduceMotion ? 0 : 0.28,
+                        delay: reduceMotion ? 0 : 0.12 + itemIndex * 0.035,
+                      }}
+                    >
+                      <motion.span
+                        className="skill-status"
+                        aria-hidden="true"
+                        initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.22,
+                          delay: reduceMotion ? 0 : 0.15 + itemIndex * 0.035,
+                          type: "spring",
+                          stiffness: 360,
+                          damping: 22,
+                        }}
+                      >
+                        ✓
+                      </motion.span>
+                      <span>{skill}</span>
+                      <span className="skill-state">ready</span>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -257,56 +349,8 @@ function App() {
         </section>
 
         <section className="section wrap" id="skills">
-          <motion.div
-            className="section-intro"
-            initial={reduceMotion ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={reveal}
-            transition={transition}
-          >
-            <div className="section-label">03 / SKILLS</div>
-            <div className="section-heading">
-              <h2>Technical <em>skills.</em></h2>
-              <p>Tools and concepts I use and continue to learn.</p>
-            </div>
-          </motion.div>
-          <motion.div
-            className="skills-grid"
-            initial={reduceMotion ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: reduceMotion ? 0 : 0.08 },
-              },
-            }}
-          >
-            {skillGroups.map(({ name, icon: Icon, skills }) => (
-              <motion.article
-                className="skill-card"
-                key={name}
-                variants={reveal}
-                transition={transition}
-                whileHover={reduceMotion ? undefined : { y: -3 }}
-              >
-                <div className="skill-heading">
-                  <motion.span
-                    className="skill-icon"
-                    whileHover={reduceMotion ? undefined : { rotate: 5, scale: 1.05 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <Icon size={19} strokeWidth={1.8} />
-                  </motion.span>
-                  <h3>{name}</h3>
-                </div>
-                <ul>
-                  {skills.map((skill) => <li key={skill}>{skill}</li>)}
-                </ul>
-              </motion.article>
-            ))}
-          </motion.div>
+          <div className="section-label">03 / SKILLS</div>
+          <SkillsTerminal reduceMotion={reduceMotion} />
         </section>
 
         <section className="section journey" id="journey">
