@@ -30,7 +30,7 @@ const projects = [
     desc: "A mobile-friendly study tracker that keeps DSA and Full Stack roadmaps organized with expandable learning categories and progress.",
     stack: ["HTML", "CSS", "JavaScript"],
     tag: "Productivity",
-    url: "https://github.com",
+    url: null,
   },
   {
     n: "03",
@@ -39,36 +39,40 @@ const projects = [
     desc: "Student record management with marks entry, report cards, automated grading, topper identification and class statistics.",
     stack: ["Java", "OOP", "Collections", "File I/O"],
     tag: "Java Project",
-    url: "https://github.com",
+    url: null,
   },
 ];
 
 const skillGroups = [
   {
-    name: "Language",
-    skills: ["Java", "JavaScript (ES6+)", "C", "C++", "Python"],
+    name: "Programming Languages",
+    skills: ["Java", "C", "C++", "Python", "JavaScript"],
   },
   {
-    name: "Frontend",
+    name: "Frontend Development",
     skills: ["HTML5", "CSS3", "React"],
   },
   {
-    name: "Backend",
+    name: "Backend Development",
     skills: ["Node.js", "Express.js"],
   },
   {
-    name: "Tools & Technologies",
+    name: "Tools",
     skills: ["Git", "GitHub", "VS Code", "MySQL"],
   },
   {
-    name: "Core CS",
+    name: "Core Computer Science",
     skills: [
       "Data Structures & Algorithms",
-      "OOP",
+      "Object-Oriented Programming",
       "DBMS",
       "Operating Systems",
       "Computer Networks",
     ],
+  },
+  {
+    name: "Problem Solving",
+    skills: ["Algorithmic Thinking", "Logical Reasoning", "Problem Solving", "DSA Practice"],
   },
 ];
 
@@ -268,6 +272,40 @@ function App() {
               Ranchi, India <span aria-hidden="true">·</span> Open to internships
             </motion.p>
           </motion.div>
+          <motion.aside
+            className="hero-visual"
+            aria-label="Developer workspace preview"
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : 0.2 }}
+          >
+            <div className="hero-visual-glow" aria-hidden="true" />
+            <div className="code-window">
+              <div className="code-window-bar">
+                <div className="terminal-dots" aria-hidden="true"><span /><span /><span /></div>
+                <span>ahmad.js</span>
+                <span className="code-window-index">01</span>
+              </div>
+              <div className="code-lines" aria-hidden="true">
+                <div><i>01</i><span className="code-purple">const</span> <b>developer</b> = &#123;</div>
+                <div><i>02</i>&nbsp;&nbsp;name: <span className="code-green">"Ahmad"</span>,</div>
+                <div><i>03</i>&nbsp;&nbsp;focus: <span className="code-green">"building"</span>,</div>
+                <div><i>04</i>&nbsp;&nbsp;curiosity: <span className="code-cyan">Infinity</span>,</div>
+                <div><i>05</i>&#125;;</div>
+                <div className="code-spacer"><i>06</i></div>
+                <div><i>07</i><span className="code-purple">while</span> (learning) &#123;</div>
+                <div><i>08</i>&nbsp;&nbsp;build<span className="code-cyan">();</span></div>
+                <div><i>09</i>&nbsp;&nbsp;improve<span className="code-cyan">();</span></div>
+                <div><i>10</i>&#125;<span className="code-cursor" /></div>
+              </div>
+              <div className="code-window-footer">
+                <span><span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES</span>
+                <span>RANCHI, IN</span>
+              </div>
+            </div>
+            <div className="hero-orbit orbit-one" aria-hidden="true" />
+            <div className="hero-orbit orbit-two" aria-hidden="true" />
+          </motion.aside>
         </section>
 
         <motion.section
@@ -292,10 +330,10 @@ function App() {
                 Cambridge Institute of Technology, Ranchi. I’m continuing to
                 develop my skills through hands-on projects and coursework.
               </p>
-              <div className="stats" aria-label="Portfolio highlights">
-                <div><strong>120+</strong><small>LeetCode problems</small></div>
-                <div><strong>03</strong><small>Featured projects</small></div>
-                <div><strong>2027</strong><small>Expected graduation</small></div>
+              <div className="about-highlights" aria-label="Portfolio highlights">
+                <span><b>01</b> B.Tech · CSE</span>
+                <span><b>02</b> Expected graduation · 2027</span>
+                <span><b>03</b> Hands-on projects</span>
               </div>
             </div>
           </div>
@@ -336,14 +374,7 @@ function App() {
                 >
                   <div className="project-top">
                     <span>{project.tag}</span>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
-                    >
-                      <ArrowUpRight size={18} />
-                    </a>
+                    <span className="project-number">{project.n}</span>
                   </div>
                   <h3>{project.title}</h3>
                   <p className="project-type">{project.type}</p>
@@ -351,6 +382,17 @@ function App() {
                   <div className="tags">
                     {project.stack.map((item) => <span key={item}>{item}</span>)}
                   </div>
+                  {project.url && (
+                    <a
+                      className="project-link"
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                    >
+                      View repository <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </motion.article>
               ))}
             </div>
@@ -409,12 +451,6 @@ function App() {
               <h2>Progress worth <em>sharing.</em></h2>
             </div>
             <div className="timeline achievement-list">
-              <article className="timeline-item">
-                <span>PROBLEM SOLVING</span>
-                <div>
-                  <h3>120+ LeetCode problems</h3>
-                </div>
-              </article>
               <article className="timeline-item">
                 <span>CHALLENGE</span>
                 <div>
