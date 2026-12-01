@@ -1,43 +1,388 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { ArrowUpRight, GitBranch, Network, Mail, Menu, X, Code2, Terminal, Cpu, ExternalLink, Download, MapPin, Activity } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Code2,
+  Database,
+  Download,
+  ExternalLink,
+  GitBranch,
+  Globe2,
+  Mail,
+  Menu,
+  Network,
+  Wrench,
+  X,
+} from "lucide-react";
 import "./style.css";
 
 const projects = [
- {n:"01",title:"MindMate AI",type:"AI · Cognitive Care Platform",desc:"A memory-support and cognitive gaming platform designed for elderly users, with caregiver workflows, adaptive difficulty and accessible interactions.",stack:["React","Vite","Node.js","PostgreSQL"],tag:"Featured Project",url:"https://github.com/Ahmadraja0006/Mind-mate-ai"},
- {n:"02",title:"Two Rails",type:"Personal Learning System",desc:"A mobile-friendly study tracker that keeps DSA and Full Stack roadmaps organized with expandable learning categories and progress.",stack:["HTML","CSS","JavaScript"],tag:"Productivity",url:"https://github.com"},
- {n:"03",title:"Student Grade Manager",type:"Java · OOP Application",desc:"Student record management with marks entry, report cards, automated grading, topper identification and class statistics.",stack:["Java","OOP","Collections","File I/O"],tag:"Java Project",url:"https://github.com"}
+  {
+    n: "01",
+    title: "MindMate AI",
+    type: "AI · Cognitive Care Platform",
+    desc: "A memory-support and cognitive gaming platform designed for elderly users, with caregiver workflows, adaptive difficulty and accessible interactions.",
+    stack: ["React", "Vite", "Node.js", "PostgreSQL"],
+    tag: "Featured Project",
+    url: "https://github.com/Ahmadraja0006/Mind-mate-ai",
+  },
+  {
+    n: "02",
+    title: "Two Rails",
+    type: "Personal Learning System",
+    desc: "A mobile-friendly study tracker that keeps DSA and Full Stack roadmaps organized with expandable learning categories and progress.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    tag: "Productivity",
+    url: "https://github.com",
+  },
+  {
+    n: "03",
+    title: "Student Grade Manager",
+    type: "Java · OOP Application",
+    desc: "Student record management with marks entry, report cards, automated grading, topper identification and class statistics.",
+    stack: ["Java", "OOP", "Collections", "File I/O"],
+    tag: "Java Project",
+    url: "https://github.com",
+  },
 ];
-const skills=[["Programming","Java","C / C++","Python"],["Frontend","HTML5","CSS3","JavaScript","React","Vite"],["Backend & Data","Node.js","PostgreSQL","JSON","File I/O"],["CS Foundations","DSA","OOP","DBMS","Operating Systems","Computer Networks"]];
-function CountUp({value,decimals=0,suffix="",minimumDigits=1}){
- const ref=React.useRef(null),inView=useInView(ref,{once:true,amount:.6}),reduceMotion=useReducedMotion(),count=useMotionValue(0),rounded=useTransform(count,current=>current.toFixed(decimals)),[display,setDisplay]=useState("0");
- const finalValue=`${value.toFixed(decimals).padStart(minimumDigits,"0")}${suffix}`;
- useEffect(()=>{if(!inView)return;if(reduceMotion){setDisplay(value.toFixed(decimals).padStart(minimumDigits,"0"));return}const controls=animate(count,value,{duration:1.2,ease:"easeOut"}),unsubscribe=rounded.on("change",setDisplay);return()=>{controls.stop();unsubscribe()}},[count,decimals,inView,minimumDigits,reduceMotion,rounded,value]);
- return <span className="count-up" ref={ref} aria-label={finalValue}><span className="count-up-reserve" aria-hidden="true">{finalValue}</span><span className="count-up-value" aria-hidden="true">{display}{suffix}</span></span>;
+
+const skillGroups = [
+  {
+    name: "Programming Languages",
+    icon: Code2,
+    skills: ["Java", "C", "C++", "Python"],
+  },
+  {
+    name: "Web Development",
+    icon: Globe2,
+    skills: ["HTML", "CSS", "JavaScript", "Node.js", "React (Learning)"],
+  },
+  {
+    name: "Core Computer Science",
+    icon: Database,
+    skills: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+    ],
+  },
+  {
+    name: "Tools & Technologies",
+    icon: Wrench,
+    skills: ["Git", "GitHub", "VS Code", "MySQL"],
+  },
+];
+
+const nav = [
+  ["About", "#about"],
+  ["Projects", "#projects"],
+  ["Skills", "#skills"],
+  ["Journey", "#journey"],
+  ["Contact", "#contact"],
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0 },
+};
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const transition = { duration: reduceMotion ? 0 : 0.4 };
+
+  return (
+    <div className="app">
+      <header className="nav wrap">
+        <a className="brand" href="#home" aria-label="Ahmad Raja Ansari, home">
+          <span className="brand-mark">A<span>.</span></span>
+          <span>AHMAD RAJA ANSARI</span>
+        </a>
+        <button
+          className="menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={menuOpen ? "open" : ""}
+        >
+          {nav.map(([label, href]) => (
+            <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a
+            className="nav-resume"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume <Download size={14} />
+          </a>
+        </nav>
+      </header>
+
+      <main id="home">
+        <section className="hero wrap">
+          <motion.div
+            className="hero-copy"
+            initial={reduceMotion ? false : "hidden"}
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reduceMotion ? 0 : 0.08 },
+              },
+            }}
+          >
+            <motion.p className="eyebrow" variants={reveal} transition={transition}>
+              COMPUTER SCIENCE & ENGINEERING STUDENT
+            </motion.p>
+            <motion.h1 variants={reveal} transition={transition}>
+              Hi, I’m Ahmad Raja Ansari.
+            </motion.h1>
+            <motion.p className="hero-summary" variants={reveal} transition={transition}>
+              I’m a CSE student at Cambridge Institute of Technology, Ranchi,
+              building a strong foundation in programming, problem-solving, and
+              full-stack development.
+            </motion.p>
+            <motion.div className="hero-actions" variants={reveal} transition={transition}>
+              <a className="button primary" href="#projects">
+                View my projects <ArrowUpRight size={16} />
+              </a>
+              <a
+                className="button secondary"
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download résumé <Download size={15} />
+              </a>
+            </motion.div>
+            <motion.p className="hero-location" variants={reveal} transition={transition}>
+              Ranchi, India <span aria-hidden="true">·</span> Open to internships
+            </motion.p>
+          </motion.div>
+        </section>
+
+        <motion.section
+          className="section wrap"
+          id="about"
+          initial={reduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={reveal}
+          transition={transition}
+        >
+          <div className="section-label">01 / ABOUT</div>
+          <div className="about-grid">
+            <h2>Curious mind.<br /><em>Builder’s mindset.</em></h2>
+            <div>
+              <p className="body-large">
+                I enjoy solving problems and creating useful software—from
+                understanding algorithms to building intuitive interfaces.
+              </p>
+              <p className="body-copy">
+                I’m pursuing a B.Tech in Computer Science and Engineering at
+                Cambridge Institute of Technology, Ranchi. I’m continuing to
+                develop my skills through hands-on projects and coursework.
+              </p>
+              <div className="stats" aria-label="Portfolio highlights">
+                <div><strong>120+</strong><small>LeetCode problems</small></div>
+                <div><strong>03</strong><small>Featured projects</small></div>
+                <div><strong>2027</strong><small>Expected graduation</small></div>
+              </div>
+            </div>
+          </div>
+        </motion.section>
+
+        <section className="section projects-section" id="projects">
+          <div className="wrap">
+            <motion.div
+              className="section-intro"
+              initial={reduceMotion ? false : "hidden"}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={reveal}
+              transition={transition}
+            >
+              <div className="section-label">02 / PROJECTS</div>
+              <div className="section-heading">
+                <h2>Selected <em>work.</em></h2>
+                <p>Projects that turn ideas into useful, working software.</p>
+              </div>
+            </motion.div>
+            <div className="project-grid">
+              {projects.map((project, index) => (
+                <motion.article
+                  className="project-card"
+                  key={project.n}
+                  initial={reduceMotion ? false : "hidden"}
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.15 }}
+                  variants={reveal}
+                  transition={{ ...transition, delay: reduceMotion ? 0 : index * 0.08 }}
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
+                >
+                  <div className="project-top">
+                    <span>{project.tag}</span>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                    >
+                      <ArrowUpRight size={18} />
+                    </a>
+                  </div>
+                  <h3>{project.title}</h3>
+                  <p className="project-type">{project.type}</p>
+                  <p className="project-description">{project.desc}</p>
+                  <div className="tags">
+                    {project.stack.map((item) => <span key={item}>{item}</span>)}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section wrap" id="skills">
+          <motion.div
+            className="section-intro"
+            initial={reduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={reveal}
+            transition={transition}
+          >
+            <div className="section-label">03 / SKILLS</div>
+            <div className="section-heading">
+              <h2>Technical <em>skills.</em></h2>
+              <p>Tools and concepts I use and continue to learn.</p>
+            </div>
+          </motion.div>
+          <motion.div
+            className="skills-grid"
+            initial={reduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reduceMotion ? 0 : 0.08 },
+              },
+            }}
+          >
+            {skillGroups.map(({ name, icon: Icon, skills }) => (
+              <motion.article
+                className="skill-card"
+                key={name}
+                variants={reveal}
+                transition={transition}
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+              >
+                <div className="skill-heading">
+                  <motion.span
+                    className="skill-icon"
+                    whileHover={reduceMotion ? undefined : { rotate: 5, scale: 1.05 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Icon size={19} strokeWidth={1.8} />
+                  </motion.span>
+                  <h3>{name}</h3>
+                </div>
+                <ul>
+                  {skills.map((skill) => <li key={skill}>{skill}</li>)}
+                </ul>
+              </motion.article>
+            ))}
+          </motion.div>
+        </section>
+
+        <section className="section journey" id="journey">
+          <motion.div
+            className="wrap"
+            initial={reduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={reveal}
+            transition={transition}
+          >
+            <div className="section-label">04 / JOURNEY</div>
+            <div className="section-heading">
+              <h2>Education & <em>experience.</em></h2>
+            </div>
+            <div className="timeline">
+              <article className="timeline-item">
+                <span>2023 — 2027</span>
+                <div>
+                  <h3>B.Tech · Computer Science & Engineering</h3>
+                  <p>Cambridge Institute of Technology, Ranchi · CGPA 7.67</p>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <span>JUN — JUL 2025</span>
+                <div>
+                  <h3>Artificial Intelligence Internship</h3>
+                  <p>CodeTech IT Solutions Private Limited</p>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <span>APR 2026</span>
+                <div>
+                  <h3>Introduction to Data Science</h3>
+                  <p>Infosys Springboard · Certification</p>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <span>2026</span>
+                <div>
+                  <h3>Team & Community</h3>
+                  <p>Debugging challenge participant · Chess competition team coordinator</p>
+                </div>
+              </article>
+            </div>
+          </motion.div>
+        </section>
+
+        <section className="section wrap contact" id="contact">
+          <div className="section-label">05 / CONTACT</div>
+          <div className="contact-inner">
+            <div>
+              <h2>Let’s connect.</h2>
+              <p>Open to internships, collaboration, and engineering challenges.</p>
+            </div>
+            <a className="contact-mail" href="mailto:ahmadraja440006@gmail.com">
+              <Mail size={17} /> ahmadraja440006@gmail.com <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <div className="contact-links">
+            <a href="https://github.com/Ahmadraja0006" target="_blank" rel="noreferrer">
+              <GitBranch size={16} /> GitHub <ExternalLink size={12} />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+              <Network size={16} /> LinkedIn <ExternalLink size={12} />
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer wrap">
+        <span>Ahmad Raja Ansari · Computer Science & Engineering</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
+    </div>
+  );
 }
-function App(){
- const [menu,setMenu]=useState(false),[cmd,setCmd]=useState(""),[out,setOut]=useState("Welcome! Type help to explore."),[activeSection,setActiveSection]=useState("");
- const [now,setNow]=useState(()=>new Date()),[roleIndex,setRoleIndex]=useState(0);
- const reduceMotion=useReducedMotion();
- const roles=["Java Developer","Full-stack Builder","Problem Solver","Creative Engineer"];
- const revealProps={initial:reduceMotion?false:{opacity:0,y:18},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.12},transition:{duration:reduceMotion?0:.55}};
- useEffect(()=>{const timer=window.setInterval(()=>setNow(new Date()),1000);return()=>window.clearInterval(timer)},[]);
- useEffect(()=>{if(reduceMotion)return;const timer=window.setInterval(()=>setRoleIndex(index=>(index+1)%roles.length),2800);return()=>window.clearInterval(timer)},[reduceMotion,roles.length]);
- useEffect(()=>{const sections=nav.map(([,href])=>document.querySelector(href)).filter(Boolean);const observer=new IntersectionObserver(entries=>{const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(visible)setActiveSection(visible.target.id)},{rootMargin:"-25% 0px -55% 0px",threshold:[0,.2,.5]});sections.forEach(section=>observer.observe(section));return()=>observer.disconnect()},[]);
- const run=(e)=>{e.preventDefault();const c=cmd.trim().toLowerCase();const map={help:"Commands: about · projects · skills · contact · time · clear","about":"Ahmad Raja Ansari — CSE student, Java and Full Stack developer.","projects":"MindMate AI | Two Rails | Student Grade Manager","skills":"Java · DSA · React · Node.js · PostgreSQL","contact":"Email: ahmadraja440006@gmail.com","time":`Local time: ${now.toLocaleTimeString()}`,"clear":""};setOut(map[c]??"Command not found. Try help.");setCmd("");};
- const nav=[["About","#about"],["Projects","#projects"],["Skills","#skills"],["Journey","#journey"],["Contact","#contact"]];
- return <div className="app" onPointerMove={e=>{e.currentTarget.style.setProperty("--pointer-x",`${e.clientX}px`);e.currentTarget.style.setProperty("--pointer-y",`${e.clientY}px`)}}><div className="noise"/><header className="nav"><a className="brand" href="#home"><span className="brand-mark">A<span>.</span></span><span>AHMAD<span className="muted"> / DEV</span></span></a><nav id="primary-navigation" aria-label="Primary navigation" className={menu?"open":""}>{nav.map(([n,h])=><motion.a key={n} href={h} onClick={()=>setMenu(false)} className={activeSection===h.slice(1)?"active":""} aria-current={activeSection===h.slice(1)?"location":undefined} whileHover={reduceMotion?undefined:{y:-2}} whileTap={reduceMotion?undefined:{scale:.97}}>{n}{activeSection===h.slice(1)&&<motion.span className="nav-indicator" layoutId="nav-indicator" transition={{type:"spring",stiffness:420,damping:32}}/>}</motion.a>)}<a className="nav-cta" href="/resume.pdf" target="_blank" rel="noreferrer">Resume <Download size={14}/></a></nav><button className="menu" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu} aria-controls="primary-navigation">{menu?<X/>:<Menu/>}</button></header>
- <main id="home">
- <section className="hero wrap"><motion.div className="hero-copy" initial="hidden" animate="visible" variants={{hidden:{},visible:{transition:{staggerChildren:reduceMotion?0:.1}}}}><motion.div className="eyebrow" variants={{hidden:{opacity:0,y:12},visible:{opacity:1,y:0}}} transition={{duration:reduceMotion?0:.4}}><span className="live"/> AVAILABLE FOR OPPORTUNITIES <span className="line"/></motion.div><motion.h1 initial={reduceMotion?false:{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.7,delay:reduceMotion?0:.12}}>Building digital<br/><em>experiences</em> with<br/>purpose<span className="dot">.</span></motion.h1><motion.p className="intro" variants={{hidden:{opacity:0,y:12},visible:{opacity:1,y:0}}} transition={{duration:reduceMotion?0:.4}}>I'm <b>Ahmad Raja Ansari</b> — a Computer Science student and developer passionate about turning thoughtful ideas into useful, beautifully engineered software.</motion.p><motion.div className="hero-live" variants={{hidden:{opacity:0,y:12},visible:{opacity:1,y:0}}} transition={{duration:reduceMotion?0:.4}}><span className="role-label"><Cpu size={14}/> CURRENT MODE</span><motion.span key={roles[roleIndex]} className="role-value" initial={reduceMotion?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.25}} aria-live="polite" aria-atomic="true">{roles[roleIndex]}</motion.span><span className="hero-clock"><span>LOCAL TIME</span><time dateTime={now.toISOString()}>{now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}</time></span></motion.div><motion.div className="hero-actions" variants={{hidden:{opacity:0,y:12},visible:{opacity:1,y:0}}} transition={{duration:reduceMotion?0:.4}}><motion.a className="button primary" href="#projects" whileHover={reduceMotion?undefined:{y:-3}} whileTap={reduceMotion?undefined:{scale:.97}}>Explore my work <ArrowUpRight size={17}/></motion.a><motion.a className="button ghost" href="/resume.pdf" target="_blank" rel="noreferrer" whileHover={reduceMotion?undefined:{y:-3}} whileTap={reduceMotion?undefined:{scale:.97}}>View résumé <Download size={16}/></motion.a></motion.div><motion.div className="hero-meta" variants={{hidden:{opacity:0},visible:{opacity:1}}} transition={{duration:reduceMotion?0:.4}}><span><MapPin size={14}/> Ranchi, India</span><span className="meta-sep">·</span><span>Computer Science & Engineering</span></motion.div></motion.div>
- <div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="core"><div className="core-grid"/><span className="core-symbol">&lt; / &gt;</span></div><div className="float-card card-code"><span className="card-dot"/> <span>building</span><b>with intent</b></div><div className="float-card card-stack"><Code2 size={15}/><span>Java · React · Node</span></div><div className="system-card"><div className="system-title"><Activity size={14}/><span>SYSTEM MONITOR</span><b><i/> ACTIVE</b></div><div className="waveform" aria-hidden="true">{Array.from({length:24},(_,i)=><span key={i} style={{height:`${5+(i%7)*4}px`,animationDelay:`${i*-65}ms`}}/>)}</div><div className="system-foot"><span>CORE SERVICES</span><span>OPERATIONAL <i/></span></div></div><div className="art-caption">DESIGN <span>×</span> ENGINEERING <span>×</span> IMPACT</div></div></section>
- <div className="ticker"><div>JAVA <i>✳</i> DATA STRUCTURES <i>✳</i> FULL STACK <i>✳</i> PROBLEM SOLVING <i>✳</i> PRODUCT THINKING <i>✳</i> JAVA <i>✳</i> DATA STRUCTURES <i>✳</i> FULL STACK <i>✳</i> PROBLEM SOLVING <i>✳</i></div></div>
- <motion.section {...revealProps} className="section wrap" id="about"><div className="section-label"><span>01</span> / ABOUT</div><div className="about-grid"><h2>Curious mind.<br/><em>Builder's mindset.</em></h2><div><p className="body-large">I enjoy working at the intersection of problem-solving and product development — from understanding algorithms to shaping intuitive interfaces.</p><p className="body-copy">Currently pursuing B.Tech in Computer Science and Engineering at Cambridge Institute of Technology, Ranchi. I’m growing my skills in Java, DSA and modern full-stack development by building projects that solve real problems.</p><div className="stats"><div><strong><CountUp value={120} suffix="+"/></strong><small>LeetCode problems</small></div><div><strong><CountUp value={3} minimumDigits={2}/></strong><small>Featured projects</small></div><div><strong><CountUp value={2027}/></strong><small>Graduation</small></div></div></div></div></motion.section>
- <motion.section {...revealProps} className="section projects-section" id="projects"><div className="wrap"><motion.div {...revealProps}><div className="section-label"><span>02</span> / SELECTED WORK</div><div className="section-heading"><h2>Projects with<br/><em>purpose.</em></h2><p>Ideas translated into interfaces, logic<br/>and working software.</p></div></motion.div><div className="project-list">{projects.map((p,i)=><motion.article className="project" key={p.n} initial={reduceMotion?false:{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:reduceMotion?0:i*.08,duration:reduceMotion?0:.45}} whileHover={reduceMotion?undefined:{y:-3}}><div className="project-top"><span>{p.n} / {p.tag}</span><a href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}><ArrowUpRight/></a></div><div className="project-content"><div><h3>{p.title}</h3><span className="project-type">{p.type}</span></div><p>{p.desc}</p></div><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div></motion.article>)}</div></div></motion.section>
- <motion.section {...revealProps} className="section wrap" id="skills"><div className="section-label"><span>03</span> / TECHNICAL ARSENAL</div><div className="section-heading"><h2>Tools of the<br/><em>trade.</em></h2><p>Learning continuously.<br/>Building deliberately.</p></div><div className="skills-grid">{skills.map(([name,...items],i)=><motion.div className="skill-group" key={name} initial={reduceMotion?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{delay:reduceMotion?0:i*.08,duration:reduceMotion?0:.4}}><div className="skill-index">0{i+1}</div><h3>{name}</h3><div className="skill-items">{items.map(s=><span key={s}>{s}</span>)}</div></motion.div>)}</div></motion.section>
- <motion.section {...revealProps} className="section journey" id="journey"><div className="wrap"><div className="section-label"><span>04</span> / THE JOURNEY</div><h2>Always in<br/><em>progress.</em></h2><div className="timeline"><motion.div className="timeline-item" initial={reduceMotion?false:{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.4}} transition={{duration:reduceMotion?0:.45}}><span>2023 — 2027</span><div><h3>B.Tech · Computer Science & Engineering</h3><p>Cambridge Institute of Technology, Ranchi · CGPA <CountUp value={7.67} decimals={2}/></p></div><b>01</b></motion.div><motion.div className="timeline-item" initial={reduceMotion?false:{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.4}} transition={{delay:reduceMotion?0:.08,duration:reduceMotion?0:.45}}><span>JUN — JUL 2025</span><div><h3>Artificial Intelligence Internship</h3><p>CodeTech IT Solutions Private Limited</p></div><b>02</b></motion.div><motion.div className="timeline-item" initial={reduceMotion?false:{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.4}} transition={{delay:reduceMotion?0:.16,duration:reduceMotion?0:.45}}><span>APR 2026</span><div><h3>Introduction to Data Science</h3><p>Infosys Springboard · Certification</p></div><b>03</b></motion.div><motion.div className="timeline-item" initial={reduceMotion?false:{opacity:0,x:-16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.4}} transition={{delay:reduceMotion?0:.24,duration:reduceMotion?0:.45}}><span>2026</span><div><h3>Team & Community</h3><p>Debugging challenge participant · Chess competition team coordinator</p></div><b>04</b></motion.div></div></div></motion.section>
- <motion.section {...revealProps} className="contact wrap" id="contact"><div className="section-label"><span>05</span> / LET'S CONNECT</div><div className="contact-inner"><div><h2>Have an idea?<br/><em>Let's build it.</em></h2><p>Open to internships, collaboration and interesting engineering challenges.</p></div><a className="contact-mail" href="mailto:ahmadraja440006@gmail.com">Say hello <ArrowUpRight/></a></div><div className="contact-links"><a href="mailto:ahmadraja440006@gmail.com"><Mail size={16}/> Email</a><a href="https://github.com/Ahmadraja0006" target="_blank" rel="noreferrer"><GitBranch size={16}/> GitHub <ExternalLink size={12}/></a><a href="https://linkedin.com" target="_blank" rel="noreferrer"><Network size={16}/> LinkedIn <ExternalLink size={12}/></a></div></motion.section>
- <motion.section {...revealProps} className="terminal wrap"><div className="terminal-head"><span><i/> <i/> <i/></span><small><Terminal size={13}/> portfolio://terminal</small></div><div className="terminal-body"><p className="terminal-welcome">Hi there. I'm Ahmad's portfolio terminal.</p><motion.p key={out} className="terminal-out" initial={reduceMotion?false:{opacity:0,y:5}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.2}} aria-live="polite">{out}</motion.p><form onSubmit={run}><span>visitor@ahmad:~$</span><input value={cmd} onChange={e=>setCmd(e.target.value)} placeholder="type a command..." aria-label="Terminal command"/><motion.button type="submit" aria-label="Run command" whileHover={reduceMotion?undefined:{scale:1.12}} whileTap={reduceMotion?undefined:{scale:.9}}><ArrowUpRight size={15}/></motion.button></form></div></motion.section>
- </main><footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">A<span>.</span></span></a><span>Designed & built with curiosity · © {new Date().getFullYear()}</span><a href="#home">BACK TO TOP ↑</a></footer></div>
-}
-createRoot(document.getElementById("root")).render(<App/>);
+
+createRoot(document.getElementById("root")).render(<App />);
