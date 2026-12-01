@@ -74,9 +74,10 @@ const skillGroups = [
 
 const nav = [
   ["About", "#about"],
-  ["Projects", "#projects"],
   ["Skills", "#skills"],
+  ["Projects", "#projects"],
   ["Journey", "#journey"],
+  ["Achievements", "#achievements"],
   ["Contact", "#contact"],
 ];
 
@@ -297,6 +298,11 @@ function App() {
           </div>
         </motion.section>
 
+        <section className="section wrap" id="skills">
+          <div className="section-label">02 / SKILLS</div>
+          <SkillsTerminal reduceMotion={reduceMotion} />
+        </section>
+
         <section className="section projects-section" id="projects">
           <div className="wrap">
             <motion.div
@@ -307,7 +313,7 @@ function App() {
               variants={reveal}
               transition={transition}
             >
-              <div className="section-label">02 / PROJECTS</div>
+              <div className="section-label">03 / PROJECTS</div>
               <div className="section-heading">
                 <h2>Selected <em>work.</em></h2>
                 <p>Projects that turn ideas into useful, working software.</p>
@@ -348,11 +354,6 @@ function App() {
           </div>
         </section>
 
-        <section className="section wrap" id="skills">
-          <div className="section-label">03 / SKILLS</div>
-          <SkillsTerminal reduceMotion={reduceMotion} />
-        </section>
-
         <section className="section journey" id="journey">
           <motion.div
             className="wrap"
@@ -362,7 +363,7 @@ function App() {
             variants={reveal}
             transition={transition}
           >
-            <div className="section-label">04 / JOURNEY</div>
+            <div className="section-label">04 / EDUCATION & JOURNEY</div>
             <div className="section-heading">
               <h2>Education & <em>experience.</em></h2>
             </div>
@@ -388,11 +389,39 @@ function App() {
                   <p>Infosys Springboard · Certification</p>
                 </div>
               </article>
+            </div>
+          </motion.div>
+        </section>
+
+        <section className="section wrap achievements" id="achievements">
+          <motion.div
+            initial={reduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={reveal}
+            transition={transition}
+          >
+            <div className="section-label">05 / ACHIEVEMENTS</div>
+            <div className="section-heading">
+              <h2>Progress worth <em>sharing.</em></h2>
+            </div>
+            <div className="timeline achievement-list">
               <article className="timeline-item">
-                <span>2026</span>
+                <span>PROBLEM SOLVING</span>
                 <div>
-                  <h3>Team & Community</h3>
-                  <p>Debugging challenge participant · Chess competition team coordinator</p>
+                  <h3>120+ LeetCode problems</h3>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <span>CHALLENGE</span>
+                <div>
+                  <h3>Debugging challenge participant</h3>
+                </div>
+              </article>
+              <article className="timeline-item">
+                <span>TEAMWORK</span>
+                <div>
+                  <h3>Chess competition team coordinator</h3>
                 </div>
               </article>
             </div>
@@ -400,7 +429,7 @@ function App() {
         </section>
 
         <section className="section wrap contact" id="contact">
-          <div className="section-label">05 / CONTACT</div>
+          <div className="section-label">06 / CONTACT</div>
           <div className="contact-inner">
             <div>
               <h2>Let’s connect.</h2>
