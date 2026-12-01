@@ -115,8 +115,9 @@ function SkillsTerminal({ reduceMotion }) {
       className="skills-terminal"
       ref={panelRef}
       initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.99 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
+      animate={inView || reduceMotion
+        ? { opacity: 1, y: 0, scale: 1 }
+        : { opacity: 0, y: 18, scale: 0.99 }}
       transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeOut" }}
     >
       <div className="terminal-bar">
@@ -145,22 +146,24 @@ function SkillsTerminal({ reduceMotion }) {
                       className="terminal-skill"
                       key={skill}
                       initial={reduceMotion ? false : { opacity: 0, x: -8 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
+                      animate={inView || reduceMotion
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -8 }}
                       transition={{
                         duration: reduceMotion ? 0 : 0.28,
-                        delay: reduceMotion ? 0 : 0.12 + itemIndex * 0.035,
+                        delay: reduceMotion ? 0 : itemIndex * 0.045,
                       }}
                     >
                       <motion.span
                         className="skill-status"
                         aria-hidden="true"
                         initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true, amount: 0.2 }}
+                        animate={inView || reduceMotion
+                          ? { scale: 1, opacity: 1 }
+                          : { scale: 0, opacity: 0 }}
                         transition={{
                           duration: reduceMotion ? 0 : 0.22,
-                          delay: reduceMotion ? 0 : 0.15 + itemIndex * 0.035,
+                          delay: reduceMotion ? 0 : 0.08 + itemIndex * 0.045,
                           type: "spring",
                           stiffness: 360,
                           damping: 22,
